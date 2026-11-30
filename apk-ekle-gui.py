@@ -210,6 +210,9 @@ class ApkEkleApp:
     def _run_pipeline(self, selected: list[Path]) -> None:
         try:
             INBOX_DIR.mkdir(parents=True, exist_ok=True)
+            for old_file in INBOX_DIR.glob("*"):
+                if old_file.is_file() and old_file.suffix in (".apk", ".json"):
+                    old_file.unlink()
             mode = self.tv_mode.get()
 
             for apk in selected:
@@ -251,8 +254,9 @@ class ApkEkleApp:
                 self._run_cmd(["git", "push", "origin", "main"])
                 self._append_log("Tamamlandı! Seçilen APK'lar GitHub'a gönderildi.")
         except Exception as exc:
-            self._append_log(f"HATA: {exc}")
-            self.root.after(0, lambda: messagebox.showerror("Hata", str(exc)))
+            err_msg = str(exc)
+            self._append_log(f"HATA: {err_msg}")
+            self.root.after(0, lambda msg=err_msg: messagebox.showerror("Hata", msg))
         finally:
             self.root.after(0, lambda: self.btn_run.configure(state="normal"))
 
