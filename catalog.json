@@ -105,6 +105,32 @@
           "notes": "v3.3.11 sürümü eklendi."
         }
       ]
+    },
+    {
+      "id": "com.kaan.cloudstreamrepomanager.user",
+      "name": "CloudStream Repo Manager",
+      "category": "Araçlar",
+      "shortDescription": "RepoManager, CloudStream'e kolayca depo eklemenizi sağlar.",
+      "description": "",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/user.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-11-30",
+      "minSdk": 24,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "1.1.1",
+          "versionCode": 3,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/user-1.1.1.apk",
+          "sizeBytes": 8495544,
+          "sha256": "284a4bd69fff91fe9505a7dfef44d16df1ab0ec0ce9dbe328af36a0409fe8677",
+          "signerSha256": "248a2e52a25d84194396d305ec16a802005793e280fc8c3f3d3906dded3245cf",
+          "releasedAt": "2026-11-30",
+          "notes": "v1.1.1 sürümü eklendi."
+        }
+      ]
     }
   ]
 }

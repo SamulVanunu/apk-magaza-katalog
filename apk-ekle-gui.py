@@ -64,18 +64,108 @@ class ApkEkleApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.root.title("Cep Depo - APK Yayınla")
-        self.root.geometry("620x620")
-        self.root.resizable(False, False)
+        self.root.geometry("680x740")
+        self.root.minsize(640, 680)
+
+        self._setup_theme()
 
         self.apk_dir = tk.StringVar(value=str(DEFAULT_APK_DIR))
         self.tv_mode = tk.StringVar(value="auto")
+        self.custom_cat = tk.StringVar(value="")
+        self.custom_desc = tk.StringVar(value="")
         self.apk_vars: list[tuple[Path, tk.BooleanVar]] = []
 
         self._build_ui()
         self._scan_apks()
 
+    def _setup_theme(self) -> None:
+        self.bg = "#1e1e2e"
+        self.card = "#2a2a3c"
+        self.fg = "#cdd6f4"
+        self.muted = "#a6adc8"
+        self.accent = "#89b4fa"
+        self.accent_fg = "#11111b"
+        self.input_bg = "#313244"
+
+        self.root.configure(bg=self.bg)
+        style = ttk.Style(self.root)
+        style.theme_use("clam")
+
+        style.configure(".", background=self.bg, foreground=self.fg, font=("Sans", 10))
+        style.configure("TFrame", background=self.bg)
+        style.configure("Card.TFrame", background=self.card)
+        style.configure(
+            "TLabelframe",
+            background=self.card,
+            foreground=self.accent,
+            bordercolor="#45475a",
+            relief="solid",
+            borderwidth=1,
+        )
+        style.configure(
+            "TLabelframe.Label",
+            background=self.card,
+            foreground=self.accent,
+            font=("Sans", 10, "bold"),
+        )
+        style.configure("TLabel", background=self.card, foreground=self.fg)
+        style.configure(
+            "Header.TLabel",
+            background=self.bg,
+            foreground=self.fg,
+            font=("Sans", 14, "bold"),
+        )
+        style.configure(
+            "TCheckbutton",
+            background=self.card,
+            foreground=self.fg,
+            font=("Sans", 10),
+        )
+        style.map("TCheckbutton", background=[("active", self.card)])
+        style.configure(
+            "TRadiobutton",
+            background=self.card,
+            foreground=self.fg,
+            font=("Sans", 10),
+        )
+        style.map("TRadiobutton", background=[("active", self.card)])
+        style.configure(
+            "TEntry",
+            fieldbackground=self.input_bg,
+            foreground=self.fg,
+            insertcolor=self.fg,
+            bordercolor="#45475a",
+        )
+        style.configure(
+            "TCombobox",
+            fieldbackground=self.input_bg,
+            background=self.input_bg,
+            foreground=self.fg,
+            arrowcolor=self.fg,
+        )
+        style.configure(
+            "TButton",
+            background="#45475a",
+            foreground=self.fg,
+            padding=(10, 5),
+            borderwidth=0,
+        )
+        style.map("TButton", background=[("active", "#585b70")])
+        style.configure(
+            "Primary.TButton",
+            background=self.accent,
+            foreground=self.accent_fg,
+            font=("Sans", 10, "bold"),
+            padding=(16, 9),
+        )
+        style.map("Primary.TButton", background=[("active", "#b4befe")])
+
     def _build_ui(self) -> None:
-        pad = {"padx": 12, "pady": 6}
+        pad = {"padx": 14, "pady": 6}
+
+        ttk.Label(
+            self.root, text="Cep Depo — APK Yayınlama Aracı", style="Header.TLabel"
+        ).pack(anchor="w", padx=14, pady=(12, 4))
 
         # 1. Klasor secimi
         frame_dir = ttk.LabelFrame(self.root, text="1. APK Klasörü")
@@ -107,11 +197,13 @@ class ApkEkleApp:
 
         canvas_wrap = ttk.Frame(frame_list)
         canvas_wrap.pack(fill="x", padx=8, pady=6)
-        self.canvas = tk.Canvas(canvas_wrap, height=150, highlightthickness=0)
+        self.canvas = tk.Canvas(
+            canvas_wrap, height=130, highlightthickness=0, bg=self.card
+        )
         scrollbar = ttk.Scrollbar(
             canvas_wrap, orient="vertical", command=self.canvas.yview
         )
-        self.list_inner = ttk.Frame(self.canvas)
+        self.list_inner = ttk.Frame(self.canvas, style="Card.TFrame")
         self.list_inner.bind(
             "<Configure>",
             lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")),
@@ -135,17 +227,49 @@ class ApkEkleApp:
                 frame_tv, text=text, value=val, variable=self.tv_mode
             ).pack(anchor="w", padx=10, pady=2)
 
-        # 4. Gonder butonu
+        # 4. Aciklama ve Kategori (Opsiyonel)
+        frame_meta = ttk.LabelFrame(
+            self.root, text="4. Açıklama ve Kategori (Boş bırakılırsa otomatik dolar)"
+        )
+        frame_meta.pack(fill="x", **pad)
+        row_cat = ttk.Frame(frame_meta)
+        row_cat.pack(fill="x", padx=8, pady=4)
+        ttk.Label(row_cat, text="Kategori:", width=14).pack(side="left")
+        ttk.Combobox(
+            row_cat,
+            textvariable=self.custom_cat,
+            values=["", "Film / Dizi", "Video", "Müzik", "Araçlar", "Oyun", "Sosyal"],
+            width=28,
+        ).pack(side="left")
+
+        row_desc = ttk.Frame(frame_meta)
+        row_desc.pack(fill="x", padx=8, pady=(0, 6))
+        ttk.Label(row_desc, text="Kısa Açıklama:", width=14).pack(side="left")
+        ttk.Entry(row_desc, textvariable=self.custom_desc, width=46).pack(side="left")
+
+        # 5. Gonder butonu
         self.btn_run = ttk.Button(
             self.root,
             text="Seçilen APK'ları İşle ve GitHub'a Gönder",
+            style="Primary.TButton",
             command=self._start,
         )
-        self.btn_run.pack(pady=8)
+        self.btn_run.pack(pady=10)
 
-        # 5. Log alani
-        self.log = scrolledtext.ScrolledText(self.root, height=9, state="disabled")
-        self.log.pack(fill="both", expand=True, padx=12, pady=(0, 12))
+        # 6. Log alani
+        self.log = scrolledtext.ScrolledText(
+            self.root,
+            height=8,
+            state="disabled",
+            bg="#11111b",
+            fg="#a6e3a1",
+            insertbackground="#cdd6f4",
+            font=("Monospace", 9),
+            relief="flat",
+            padx=8,
+            pady=8,
+        )
+        self.log.pack(fill="both", expand=True, padx=14, pady=(0, 14))
 
     def _pick_dir(self) -> None:
         chosen = filedialog.askdirectory(
@@ -221,6 +345,10 @@ class ApkEkleApp:
                 self._append_log(f"Kopyalandı: {apk.name} -> inbox/")
 
                 sidecar = build_auto_meta(apk)
+                if self.custom_cat.get().strip():
+                    sidecar["category"] = self.custom_cat.get().strip()
+                if self.custom_desc.get().strip():
+                    sidecar["shortDescription"] = self.custom_desc.get().strip()
                 if mode == "tv_supported":
                     sidecar["tvSupported"] = True
                     sidecar["tvOnly"] = False
