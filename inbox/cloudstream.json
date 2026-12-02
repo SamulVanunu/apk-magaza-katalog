@@ -1,0 +1,7 @@
+{
+  "name": "CloudStream",
+  "category": "Video",
+  "shortDescription": "Açık kaynaklı film ve dizi oynatma uygulaması",
+  "description": "CloudStream, eklentiler üzerinden film ve dizi kaynaklarına erişen açık kaynaklı bir oynatıcıdır. Uygulama kendi içeriğini barındırmaz; içerik adresleri kurulan eklentilerden gelir.",
+  "screenshots": []
+}

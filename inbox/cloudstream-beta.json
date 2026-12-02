@@ -1,0 +1,7 @@
+{
+  "name": "CloudStream Beta",
+  "category": "Video",
+  "shortDescription": "CloudStream uygulamasının ön sürüm kanalı",
+  "description": "CloudStream'in ön sürüm (beta) yapısıdır. Paket kimliği stabil sürümden ayrı olduğu için ikisi aynı cihazda birlikte bulunabilir; ön sürümler daha yeni özellikler taşır ancak daha az sınanmıştır.",
+  "screenshots": []
+}
