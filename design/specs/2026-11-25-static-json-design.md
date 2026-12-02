@@ -69,7 +69,7 @@ Yorumlar ve şikayetler gibi güncel olması gereken veriler **şimdilik canlı 
 }
 ```
 
-Doğrulama: `siteVersion == 1`; `updatedAt` geçerli `YYYY-MM-DD`; `categories` boş olmayan, tekrarsız dizgi dizisi; `home.defaultSort` `popular` veya `new`; `about.*` boş olmayan dizgiler. Her dizgi alanı için makul uzunluk sınırı (ör. 500 karakter) uygulanır.
+Doğrulama: `siteVersion == 1`; `updatedAt` geçerli `YYYY-MM-DD`; `home.headline` boş olmayan dizgi; `categories` boş olmayan, tekrarsız dizgi dizisi; `home.defaultSort` `popular` veya `new`; `about.*` boş olmayan dizgiler. Her dizgi alanı için makul uzunluk sınırı (ör. 500 karakter) uygulanır. Panel bu kuralları **yazmadan önce** uygular (üretici tarafı kapı); bozuk bir dosya yüklendiğinde alanlar yine doldurulur ki panel üzerinden düzeltilebilsin.
 
 Kategori çipleri: `site.json` içindeki `categories` dizisi **temel alınır**; katalogda olup bu listede bulunmayan kategoriler listenin sonuna eklenir. Böylece yeni bir kategori, panel güncellenmeden de kaybolmaz. **"Tümü" bu listeye girmez** — mevcut kodda (`StoreScreens.kt:509`) bu, `category == null` durumunu temsil eden ayrı bir sabit çiptir (`R.string.all`). Filtre koşulu `app.category == category` olarak kalır.
 
