@@ -1,0 +1,8 @@
+{
+  "name": "ByeByeDPI",
+  "category": "Araçlar",
+  "shortDescription": "DPI atlatma amaçlı açık kaynak VPN istemcisi",
+  "description": "ByeByeDPI, derin paket incelemesini (DPI) atlatmayı amaçlayan açık kaynaklı bir Android VPN istemcisidir. Android VpnService üzerinden çalışır; istemci ayarları uygulama arayüzünden düzenlenir.",
+  "notes": "1.7.8 sürümü eklendi.",
+  "screenshots": []
+}
