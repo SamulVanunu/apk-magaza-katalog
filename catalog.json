@@ -27,6 +27,136 @@
           "notes": "1.7.8 sürümü eklendi."
         }
       ]
+    },
+    {
+      "id": "com.lagradost.cloudstream3.prerelease",
+      "name": "CloudStream Beta",
+      "category": "Video",
+      "shortDescription": "CloudStream uygulamasının ön sürüm kanalı",
+      "description": "CloudStream'in ön sürüm (beta) yapısıdır. Paket kimliği stabil sürümden ayrı olduğu için ikisi aynı cihazda birlikte bulunabilir; ön sürümler daha yeni özellikler taşır ancak daha az sınanmıştır.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/prerelease.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 23,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "4.7.0-PRE",
+          "versionCode": 29704023,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/prerelease-4.7.0-PRE.apk",
+          "sizeBytes": 71311712,
+          "sha256": "6739cf54517d0e206f4ab29d516374517d92017005d420e61c85ae2016789ebb",
+          "signerSha256": "c2755b1fbc6cefa6aa20739f527d09246525618a7e16edb2e2171c2c9de70c72",
+          "releasedAt": "2026-12-02",
+          "notes": "Ilk eklenen surum."
+        }
+      ]
+    },
+    {
+      "id": "com.lagradost.cloudstream3",
+      "name": "CloudStream",
+      "category": "Video",
+      "shortDescription": "Açık kaynaklı film ve dizi oynatma uygulaması",
+      "description": "CloudStream, eklentiler üzerinden film ve dizi kaynaklarına erişen açık kaynaklı bir oynatıcıdır. Uygulama kendi içeriğini barındırmaz; içerik adresleri kurulan eklentilerden gelir.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/cloudstream3.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 23,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "4.9.1",
+          "versionCode": 68,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/cloudstream3-4.9.1.apk",
+          "sizeBytes": 76064972,
+          "sha256": "2b78169337c017e223c6130fea8cbdd14280eac9bd8109670c323c09d15a8f67",
+          "signerSha256": "9b4f6c87eeb70b257c7f968e65b15616824bce33e9cc74a07ad3dd26632a1db7",
+          "releasedAt": "2026-12-02",
+          "notes": "Ilk eklenen surum."
+        }
+      ]
+    },
+    {
+      "id": "com.tv.domates",
+      "name": "Domates",
+      "category": "Video",
+      "shortDescription": "Android TV için medya oynatma uygulaması",
+      "description": "Domates, Android TV üzerinde kullanılan bir medya oynatma uygulamasıdır. Kayıt doğrudan APK dosyasından eklenmiştir; açıklama metni yönetim panelinden düzenlenebilir.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/domates.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 24,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "1.6.3",
+          "versionCode": 1,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/domates-1.6.3.apk",
+          "sizeBytes": 11561501,
+          "sha256": "612c6cdccaf33864be7dc38ac52b9dc28e8a886d2b9fd862b7585b3c6957aea0",
+          "signerSha256": "f2124f3a1f0849d999f814fe9dc70e23da98cd927eb20851b0ff1ccc0e683a7f",
+          "releasedAt": "2026-12-02",
+          "notes": "Ilk eklenen surum."
+        }
+      ]
+    },
+    {
+      "id": "com.vizyona.app",
+      "name": "Vizyona",
+      "category": "Video",
+      "shortDescription": "Film ve dizi takip uygulaması",
+      "description": "Vizyona, film ve dizileri takip etmek için kullanılan bir uygulamadır. Kayıt doğrudan APK dosyasından eklenmiştir; açıklama metni yönetim panelinden düzenlenebilir.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/app.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 23,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "0.9.2",
+          "versionCode": 66,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/app-0.9.2.apk",
+          "sizeBytes": 8145920,
+          "sha256": "81eb7214c0ffdebb6b002029718b495c7a14129580430b74d050378f4ab331b3",
+          "signerSha256": "536499feb45401c0978db527159e284d2738e4f8ce90c4a8516e16b558a8ac03",
+          "releasedAt": "2026-12-02",
+          "notes": "Ilk eklenen surum."
+        }
+      ]
+    },
+    {
+      "id": "wio.wiojelt.wio",
+      "name": "Wio",
+      "category": "Video",
+      "shortDescription": "Android TV için medya oynatma uygulaması",
+      "description": "Wio, Android TV üzerinde çalışan bir medya uygulamasıdır. Kayıt doğrudan APK dosyasından eklenmiştir; açıklama metni yönetim panelinden düzenlenebilir.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/wio.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 26,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "0.1.767",
+          "versionCode": 767,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/wio-0.1.767.apk",
+          "sizeBytes": 58630707,
+          "sha256": "5ed2a53c942efeb650f807b023771ca04d5d06aa5da6dd56fc3886baaaf8ee1e",
+          "signerSha256": "805c8cac3c1a2625bec655c21428181dfa2da8061f2e1fe8c6f2c1e88848676e",
+          "releasedAt": "2026-12-02",
+          "notes": "Ilk eklenen surum."
+        }
+      ]
     }
   ]
 }
