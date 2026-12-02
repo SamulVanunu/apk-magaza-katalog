@@ -183,6 +183,58 @@
           "notes": "Ilk eklenen surum."
         }
       ]
+    },
+    {
+      "id": "com.kaan.cloudstreamrepomanager.user",
+      "name": "CloudStream Repo Manager",
+      "category": "Araçlar",
+      "shortDescription": "CloudStream eklenti ve repo yönetimi",
+      "description": "CloudStream Repo Manager, CloudStream için eklenti ve repo adreslerini yönetmeye yarayan yardımcı bir uygulamadır. Kayıt doğrudan APK dosyasından eklenmiştir; açıklama metni yönetim panelinden düzenlenebilir.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/user.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 24,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "1.1.1",
+          "versionCode": 3,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/user-1.1.1.apk",
+          "sizeBytes": 8495544,
+          "sha256": "284a4bd69fff91fe9505a7dfef44d16df1ab0ec0ce9dbe328af36a0409fe8677",
+          "signerSha256": "248a2e52a25d84194396d305ec16a802005793e280fc8c3f3d3906dded3245cf",
+          "releasedAt": "2026-12-02",
+          "notes": "Ilk eklenen surum."
+        }
+      ]
+    },
+    {
+      "id": "com.aksacli.netplayerpro",
+      "name": "NET-TV",
+      "category": "Video",
+      "shortDescription": "Canlı TV ve video oynatma uygulaması",
+      "description": "NET-TV, canlı TV ve video içeriği oynatmak için kullanılan bir uygulamadır. Kayıt doğrudan APK dosyasından eklenmiştir; açıklama metni yönetim panelinden düzenlenebilir.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/netplayerpro.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 23,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "3.3.11",
+          "versionCode": 161,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/netplayerpro-3.3.11.apk",
+          "sizeBytes": 23151650,
+          "sha256": "e2990a67c19850bd0012f12af94216b880f1683c83c44da85c24cdc9d257144e",
+          "signerSha256": "da59883cf2bac38144f4301bcbf724fb4b4a5df590bff323ab6d1de3f1f4f852",
+          "releasedAt": "2026-12-02",
+          "notes": "Ilk eklenen surum."
+        }
+      ]
     }
   ]
 }
