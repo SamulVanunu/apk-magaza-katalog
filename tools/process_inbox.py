@@ -9,12 +9,14 @@ ve cikis kodu 1 ile workflow'u kirmizi bitirir.
 """
 
 import hashlib
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -138,6 +140,75 @@ def summarize(text: str) -> None:
             fh.write(text + "\n")
 
 
+def load_pillow():
+    """PIL.Image modülünü döndürür; yoksa pip ile kurar. Başarısızsa None."""
+    try:
+        from PIL import Image
+
+        return Image
+    except ImportError:
+        try:
+            subprocess.run(
+                [sys.executable, "-m", "pip", "install", "Pillow"], check=True
+            )
+            from PIL import Image
+
+            return Image
+        except Exception:
+            return None
+
+
+def read_icon_reference(apk: APK, apk_path: Path) -> Optional[bytes]:
+    """Uygulama ikonunun ham baytlarini döndürür (biçimden bağımsız).
+
+    pyaxmlparser sürümüne göre get_app_icon(); bayt, PIL nesnesi VEYA APK içi
+    bir dosya yolu ("res/sK.webp") dönebiliyor. Yol dönerse dosya diskte değil
+    APK arsivinin içindedir; disardan okunmaya calisilirsa sessizce bos kalir.
+    """
+    method = getattr(apk, "get_icon", None) or getattr(apk, "get_app_icon", None)
+    if method is None:
+        return None
+    icon = method()
+    if not icon:
+        return None
+    if isinstance(icon, (bytes, bytearray)):
+        return bytes(icon)
+    if hasattr(icon, "save"):  # PIL Image nesnesi
+        buffer = io.BytesIO()
+        icon.save(buffer, format="PNG")
+        return buffer.getvalue()
+    entry = str(icon).lstrip("/")
+    on_disk = Path(entry)
+    if on_disk.is_absolute() and on_disk.exists():
+        return on_disk.read_bytes()
+    try:
+        with zipfile.ZipFile(apk_path) as archive:
+            return archive.read(entry)
+    except KeyError:
+        return None
+
+
+def to_png_bytes(data: bytes) -> Optional[bytes]:
+    """İkon baytlarını PNG'ye çevirir; PNG ise olduğu gibi bırakır.
+
+    WebP ikonlu APK'larda ham bayt .png adiyla yazilrsa dosya icerigiyle adi
+    celisir; bu yuzden donusturu normal PNG yapilir.
+    """
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return data
+    image_module = load_pillow()
+    if image_module is None:
+        return None
+    try:
+        image = image_module.open(io.BytesIO(data))
+        image.load()
+        buffer = io.BytesIO()
+        image.convert("RGBA").save(buffer, format="PNG")
+        return buffer.getvalue()
+    except Exception:
+        return None
+
+
 class Processor:
     def __init__(self) -> None:
         self.catalog: Dict[str, Any] = {}
@@ -219,11 +290,20 @@ class Processor:
 
             sidecar = self.read_sidecar(apk_path)
 
-            # Ikon: cikarilamazsa mevcut ikon korunur.
+            # Ikon: cikarilamazsa mevcut ikon korunur; hic ikon yoksa iconUrl bos
+            # birakilir (uygulama https olmayan/bos adresi simgesiz gosterir).
             ICONS_DIR.mkdir(parents=True, exist_ok=True)
             icon_path = ICONS_DIR / f"{short_name(package)}.png"
             if not icon_path.exists():
-                self.extract_icon(apk, icon_path)
+                self.extract_icon(apk, apk_path, icon_path)
+            if icon_path.exists():
+                icon_url = BASE_URL + "icons/" + icon_path.name
+            else:
+                icon_url = ""
+                summarize(
+                    f"Uyarı: **{package}** için ikon çıkarılamadı; `iconUrl` boş yazıldı "
+                    "(uygulama listesinde simge yerine yalnızca başlık görünür)."
+                )
 
             # git mv ile tasima (dosya inbox'tan kaldirilir).
             APK_DIR.mkdir(parents=True, exist_ok=True)
@@ -261,7 +341,7 @@ class Processor:
                     "category": sidecar.get("category") or "Diğer",
                     "shortDescription": sidecar.get("shortDescription") or "",
                     "description": sidecar.get("description") or "",
-                    "iconUrl": BASE_URL + "icons/" + icon_path.name,
+                    "iconUrl": icon_url,
                     "screenshots": sidecar.get("screenshots") or [],
                     "tvSupported": bool(sidecar.get("tvSupported", tv_supported)),
                     "tvOnly": bool(sidecar.get("tvOnly", tv_only)),
@@ -277,6 +357,9 @@ class Processor:
                     existing["tvSupported"] = tv_supported
                 if "tvOnly" not in sidecar:
                     existing["tvOnly"] = tv_only
+                # Onceki surumde ikon cikarilamadiysa simdi doldur.
+                if not str(existing.get("iconUrl", "")) and icon_url:
+                    existing["iconUrl"] = icon_url
                 existing.setdefault("versions", []).insert(0, new_version)
 
             self.commit_messages.append(f"{sidecar.get('name') or app_name} {version_name}")
@@ -286,25 +369,22 @@ class Processor:
             self.fail(f"{apk_path.name}: {exc}")
             self.rollback_files()
 
-    def extract_icon(self, apk: APK, output: Path) -> None:
+    def extract_icon(self, apk: APK, apk_path: Path, output: Path) -> bool:
+        """Uygulama ikonunu PNG olarak yazar; basari durumunda True doner."""
         try:
-            method = getattr(apk, "get_icon", None) or getattr(apk, "get_app_icon", None)
-            if method is None:
-                return
-            icon = method()
-            if not icon:
-                return
-            if isinstance(icon, (bytes, bytearray)):
-                output.write_bytes(icon)
-                return
-            if hasattr(icon, "save"):
-                icon.save(str(output))
-                return
-            src = Path(str(icon))
-            if src.exists():
-                shutil.copyfile(src, output)
+            raw = read_icon_reference(apk, apk_path)
+            if not raw:
+                print("  Uyari: APK'da kullanilabilir ikon bulunamadi.")
+                return False
+            png = to_png_bytes(raw)
+            if png is None:
+                print("  Uyari: ikon PNG'ye cevrilemedi (Pillow yok veya taninmayan bicim).")
+                return False
+            output.write_bytes(png)
+            return True
         except Exception as exc:
             print(f"  Uyari: ikon cikarilamadi, mevcut ikon korunuyor: {exc}")
+            return False
 
     def rollback_files(self) -> None:
         """Hata halinde tasinmasi yapilan dosyalari geri alir."""
