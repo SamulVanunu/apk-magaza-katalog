@@ -95,6 +95,16 @@ Sıralama: mevcut kodda iki sekme zaten vardır (`HomeSort.POPULAR`, `HomeSort.N
 - Uygulama açılışta önbelleği gösterir, arka planda `site.json` ve `catalog.json` için tek seferlik tazeleme yapar.
 - Önbellek yaşı önerilen TTL: **6 saat** (builder kararı; değiştirilebilir). Kullanıcı yenileme simgesine bastığında TTL bakılmaksızın tazelenir.
 - Bozuk JSON, 4xx/5xx veya ağ hatasında önbellek korunur; önbellek de yoksa `site.sample.json` kullanılır. Hata kullanıcıya gösterilmez (sessiz fallback).
+- **Ölçülen (2026-12-02):** `raw.githubusercontent.com` sorgu ekini önbellek anahtarına **katmıyor**;
+  `?t=Date.now()` kenar önbelleğini kırmıyor (üç farklı sorgu eki aynı bayat gövdeyi verdi:
+  `x-cache: HIT`, `cache-control: max-age=300`). commit SHA'sına sabitlenmiş adres ise taze.
+- Bu yüzden 2. fazda tazeleme için sorgu eki kullanılmayacak. İki yol:
+  1. **Tazelik gerekiyorsa** commit SHA'sına sabitlenmiş adres okunur
+     (`.../<sha>/site.json`); sha `api.github.com/repos/<owner>/<repo>/git/ref/heads/main` ile tek istekte alınır.
+  2. **Kabul ediliyorsa** tazelik sınırının ~5 dakika olduğu bilinir ve arayüzde kataloğun
+     `updatedAt` değeri "Son güncelleme" olarak gösterilir.
+- Panel tarafındaki karar (Görev 4b): düzenleme sonrası okuma SHA'ya sabitlenir; **sağlık kontrolü bilinçli
+  olarak** `?t=` ile kalır, çünkü o düğme "kullanıcı kenarda ne görüyor" sorusunu yanıtlar.
 
 ### 2. faz (şimdi yapılmaz)
 
@@ -102,7 +112,7 @@ Yorumlar ve şikayetler `CommunityViewModel` / Firebase'de kalır. Bunların oku
 
 ## Bağımsız kontrol sonrası netleşenler
 
-- **Uygulama kaynağı:** çalışma alanında repo olarak değil, `/home/samuel/İndirilenler/cep-depo-1.8.0-source.zip` (Kotlin/Compose, `com.cue.apkstore`) olarak mevcut. Uygulama tarafı değişiklikleri **2. fazda** bu kaynak kopyası üzerinde yapılır; uygulama reposu verilirse oraya aktarılır. 1. faz yalnızca panel + `site.json`.
+- **Uygulama kaynağı:** çalışma alanında repo olarak değil, `/home/samuel/İndirilenler/cep-depo-1.9.3-source.zip` (Kotlin/Compose, `com.cue.apkstore`) olarak mevcut. Uygulama tarafı değişiklikleri **2. fazda** bu kaynak kopyası üzerinde yapılır; uygulama reposu verilirse oraya aktarılır. 1. faz yalnızca panel + `site.json`.
 - **İlk yayınlanacak `site.json` değerleri:** mevcut arayüzdeki değerlerle tohumlanır (görsel davranış değişmesin): `home_headline` = "Uygulamanı keşfet.", `about_title` = "Uygulama hakkında", `about_description` = "Uygulama kataloğu, indirme ve TV yönetimi.", `versionLabel` = "Sürüm %1$s". Kategoriler katalogdaki mevcut değerlerden alınır. Örnek/illüstratif metinler yalnızca `site.sample.json` içinde kullanılır.
 - **`versionLabel` formatting kaynağı:** `BuildConfig.VERSION_NAME` (`StoreScreens.kt:400` şu an bunu kullanıyor). Katalog `updatedAt` veya `catalogVersion` kullanılmaz.
 

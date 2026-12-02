@@ -202,6 +202,44 @@ git commit -m "Panel doğrulaması: site.json şema ve sağlık kontrolü"
 
 ---
 
+### Task 4b: Okuma tazeliğini çağrı yerine göre netleştir
+
+**Kaynak:** Görev 4 incelemesinin kararı (2026-12-02). Panel kodunda kusur değil; dal düzeyinde tek seferde
+karara bağlanması gereken bir davranış seçimi.
+
+**Ölçülen olgu:** `raw.githubusercontent.com` sorgu ekini önbellek anahtarına katmıyor. Üç farklı `?t=` değeri
+aynı bayat gövdeyi döndürdü (`x-cache: HIT`, `cache-control: max-age=300`); commit SHA'sıyla sabitlenmiş
+adres (`raw.githubusercontent.com/<owner>/<repo>/<sha>/catalog.json`) taze verdi. Yani `?t=Date.now()`
+kenar önbelleğini **kırmaz**.
+
+**Files:**
+- Modify: `admin/index.html`
+- Modify: `docs/admin/index.html` (birebir kopya)
+- Test: `tests/test_panel_validate.py`, `tests/test_panel_site.py`
+
+**Karar (çağrı başına):**
+- `loadCatalog()` ve `loadSite()`: `baseSha` biliniyorsa **SHA'ya sabitle** —
+  `RAW.replace("/main/", "/" + baseSha + "/")` biçiminde; az önce yazılan kayıt hemen görünmeli.
+  `baseSha` henüz yoksa mevcut `?t=` adresine düş.
+- `healthBtn`: `?t=` ile okumaya **devam eder** — bu düğme "kullanıcı kenarda ne görüyor" sorusunun
+  cevabıdır; mesaj satırına kenar önbelleğinin ~5 dk bayat verebileceğini yaz.
+- `validateBtn`: bellekteki `catalog`/`siteData` ile çalışmaya devam eder (düzenleme sonrası taze
+  veriyi zaten kendisi tutar).
+- `saveSite()`/`saveEdit()` sonrası `baseSha` zaten yenileniyor; sonraki okuma taze SHA'yı kullanır.
+
+**Testler:**
+1. `baseSha` varken panelin `…/<sha>/site.json` adresini istediği doğrulanır.
+2. `baseSha` yokken `?t=` adresine düşüldüğü doğrulanır.
+3. Sağlık kontrolünün hâlâ sorgu ekli dal adresini kullandığı doğrulanır.
+
+```bash
+cp admin/index.html docs/admin/index.html && cmp admin/index.html docs/admin/index.html
+git add admin/index.html docs/admin/index.html tests/
+git commit -m "Panel: okumaları commit SHA'sına sabitle, sağlık kontrolünde kenar önbelleğini belgele"
+```
+
+---
+
 ### Task 5: README ve canlı doğrulama
 
 **Files:**
