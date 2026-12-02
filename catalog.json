@@ -1,5 +1,32 @@
 {
   "catalogVersion": 1,
-  "updatedAt": "2026-11-30",
-  "apps": []
+  "updatedAt": "2026-12-02",
+  "apps": [
+    {
+      "id": "io.github.romanvht.byedpi",
+      "name": "ByeByeDPI",
+      "category": "Araçlar",
+      "shortDescription": "DPI atlatma amaçlı açık kaynak VPN istemcisi",
+      "description": "ByeByeDPI, derin paket incelemesini (DPI) atlatmayı amaçlayan açık kaynaklı bir Android VPN istemcisidir. Android VpnService üzerinden çalışır; istemci ayarları uygulama arayüzünden düzenlenir.",
+      "iconUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/icons/byedpi.png",
+      "screenshots": [],
+      "tvSupported": true,
+      "tvOnly": false,
+      "addedAt": "2026-12-02",
+      "minSdk": 21,
+      "abis": [],
+      "versions": [
+        {
+          "versionName": "1.7.8",
+          "versionCode": 1780,
+          "apkUrl": "https://raw.githubusercontent.com/SamulVanunu/apk-magaza-katalog/main/apk/byedpi-1.7.8.apk",
+          "sizeBytes": 3283675,
+          "sha256": "df3d7992167458780e7f4f19a87d2db79e914a2aafaa5990c313907b87d59fea",
+          "signerSha256": "77451075acea406406475d74d459883a49a64051faf32e42f718f3f9777a8dfb",
+          "releasedAt": "2026-12-02",
+          "notes": "1.7.8 sürümü eklendi."
+        }
+      ]
+    }
+  ]
 }
