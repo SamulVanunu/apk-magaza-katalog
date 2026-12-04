@@ -25,7 +25,7 @@
 - `site.json` henüz yoksa (404) panel çökmesin; "Site verileri yok, örnek değerlerle başlayın" durumu görünsün. → Task 3, adım 4.
 - Bozuk/şemaya uymayan JSON commit edilmesin; hata mesajı hangi alanın hatalı olduğunu söylesin. → Task 2 + Task 3, adım 5.
 - Kullanıcı kategorilere "Tümü" yazarsa reddedilsin (mevcut kodda bu ayrı bir sabit çip). → Task 2, adım 2.
-- Eşzamanlı değişiklikte ref güncellemesi 409 dönerse panel "yenileyip tekrar dene" mesajı göstersin. → Task 3, adım 6.
+- Eşzamanlı değişiklikte ref güncellemesi reddedilirse panel "yenileyip tekrar dene" mesajı göstersin. → Task 3, adım 6. **Düzeltme (dal incelemesi):** düşük seviyeli `PATCH /git/refs/heads/…` non-fast-forward için **422** döndürür (409 Contents API'ye aittir); panel 409 **veya** 422'yi çakışma sayar ve yazma durumunu geçersiz kılar (kör tekrar, GitHub'a istek atmadan reddedilir; "Kataloğu yenile" sonrası yazım taze içeriğe yapılır).
 - `docs/admin` kopyası kaybolursa panel güncel olmayan sürümü yayınlamasın. → Task 3, adım 7.
 
 ---
